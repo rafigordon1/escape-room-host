@@ -1,0 +1,178 @@
+{
+  "meta": {
+    "game_title": "Paranormal Activities",
+    "total_time": 60,
+    "current_state": "intro"
+  },
+  "rooms": [
+    {
+      "id": "room_1",
+      "name": "The Hallway",
+      "lighting": "Blue",
+      "intro_text": "Welcome to your new home! Bold choice picking the Featherstone house...",
+      "puzzles": [
+        {
+          "id": "r1_p1",
+          "name": "Find Me Board",
+          "solution": ["Garden", "Hallway", "Kitchen", "Closet", "Attic"],
+          "hints": {
+            "1": "Look for paired letters and numbers (e.g., H2). They correspond to the button board.",
+            "2": "The letter indicates the button name, the number is the order. H2 means Hallway is 2nd.",
+            "3": "Press: Garden, Hallway, Kitchen, Closet, Attic."
+          }
+        },
+        {
+          "id": "r1_p2",
+          "name": "The White Box",
+          "solution": "switch_flip",
+          "hints": {
+            "1": "Follow the handprint.",
+            "2": "Look inside the box you just opened.",
+            "3": "Flip the switch in the back of the box."
+          }
+        },
+        {
+          "id": "r1_p3",
+          "name": "Temperature Dials",
+          "solution": "2579",
+          "hints": {
+            "1": "Look at what the light in the mirror reveals.",
+            "2": "The light reveals numbers for the temperature dials.",
+            "3": "Set dials to 2579."
+          }
+        },
+        {
+          "id": "r1_p4",
+          "name": "Electrical Board",
+          "solution": "wires_connected",
+          "hints": {
+            "1": "Consult the 'Murder Board' for connections.",
+            "2": "Match coordinates: A2 to E2, etc.",
+            "3": "Connect: A2-E2, D1-E4, B2-D3, B3-D4, C3-A4."
+          }
+        }
+      ]
+    },
+    {
+      "id": "room_2",
+      "name": "The Dark Closet",
+      "lighting": "None",
+      "puzzles": [
+        {
+          "id": "r2_p1",
+          "name": "Ghostbusters Lockbox",
+          "solution": "058",
+          "hints": {
+            "1": "Check under the box for a clue guiding you to a picture.",
+            "2": "Look at the Ghostbusters frame. Three letters look like numbers.",
+            "3": "Code is 058."
+          }
+        },
+        {
+          "id": "r2_p2",
+          "name": "Fuses",
+          "solution": "screwed_in",
+          "hints": {
+            "1": "Place the objects in the sockets on the table.",
+            "2": "Filaments first, then fuses on top.",
+            "3": "Screw them in tight until you see a change."
+          }
+        },
+        {
+          "id": "r2_p3",
+          "name": "Pentagram Ritual",
+          "solution": "heartbeat_knock",
+          "hints": {
+            "1": "Follow the instructions exactly: Light, Blow, Knock.",
+            "2": "Light/Blow right to left. Knock 5 times in a heartbeat rhythm.",
+            "3": "Knock-Knock... Knock-Knock... (Total 10 hits)."
+          }
+        },
+        {
+          "id": "r2_p4",
+          "name": "Whispers Keypad",
+          "solution": "2306",
+          "hints": {
+            "1": "Listen to the riddle. Count the items mentioned.",
+            "2": "Two knocks, Three steps, No (0) sound, Six shadows.",
+            "3": "Code is 2306."
+          }
+        }
+      ]
+    },
+    {
+      "id": "room_3",
+      "name": "The Kitchen",
+      "lighting": "Blue",
+      "puzzles": [
+        {
+          "id": "r3_p1",
+          "name": "Dishes",
+          "solution": "placed_correctly",
+          "hints": {
+            "1": "The pictures on the wall show the arrangement.",
+            "2": "Recreate the dish placement exactly as seen in the photos.",
+            "3": "Match the photo exactly."
+          }
+        },
+        {
+          "id": "r3_p2",
+          "name": "Diary Code",
+          "solution": "8596",
+          "hints": {
+            "1": "Check the diary inside the cabinet.",
+            "2": "Numbers are in the back, but reversed.",
+            "3": "Code is 8596."
+          }
+        }
+      ]
+    },
+    {
+      "id": "room_4",
+      "name": "The Bedroom",
+      "lighting": "Red",
+      "puzzles": [
+        {
+          "id": "r4_p1",
+          "name": "Clocks",
+          "solution": "1000",
+          "hints": {
+            "1": "Postcard mentions London and Home.",
+            "2": "Calculate time diff between London and Home clocks.",
+            "3": "Code is 1000."
+          }
+        },
+        {
+          "id": "r4_p2",
+          "name": "TV Wires",
+          "solution": "plugged_in",
+          "hints": {
+            "1": "Plug the wires in.",
+            "2": "Smush them together firmly.",
+            "3": "Connect the wires under the TV."
+          }
+        },
+        {
+          "id": "r4_p3",
+          "name": "Under the Bed",
+          "solution": "item_found",
+          "hints": {
+            "1": "Watch the video on the TV.",
+            "2": "The girl put something under the bed.",
+            "3": "Lift the mattress."
+          }
+        },
+        {
+          "id": "r4_p4",
+          "name": "Ouija Board",
+          "solution": "LEAVE",
+          "hints": {
+            "1": "Check the back of the bible.",
+            "2": "Unscramble the letters.",
+            "3": "Spell LEAVE repeatedly."
+          }
+        }
+      ]
+    }
+  ]
+}

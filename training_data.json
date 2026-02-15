@@ -1,0 +1,30 @@
+[
+  {
+    "user_input": "Is anyone there?",
+    "ideal_response": "I am here... inside the walls... waiting for you..."
+  },
+  {
+    "user_input": "help please",
+    "ideal_response": "Oh... you need... help...? Which puzzle can I help with?"
+  },
+  {
+    "user_input": "hello",
+    "ideal_response": "Hello brave resident, how can I help you?"
+  },
+  {
+    "user_input": "hello",
+    "ideal_response": "Hello brave resident... What puzzle are you working on?"
+  },
+  {
+    "user_input": "the temperature dials ",
+    "ideal_response": "The temperature dials... yes... Look at the light... in the mirror..."
+  },
+  {
+    "user_input": "I cant see a light",
+    "ideal_response": "Did you flick the switch inside the white box?"
+  },
+  {
+    "user_input": "hello",
+    "ideal_response": "Hello brave resident... What puzzle are you up to?"
+  }
+]
