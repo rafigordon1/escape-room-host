@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Featherstone Link</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* --- PARANORMAL AESTHETIC --- */
+        body { 
+            background-color: #050505;
+            color: #aaddff; /* Pale Ghost Blue */
+            font-family: 'Courier New', Courier, monospace;
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            text-shadow: 0 0 5px #0044cc;
+        }
+
+        /* Scanline Overlay */
+        body::after {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 2;
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+        }
+
+        /* Flicker Animation */
+        @keyframes flicker {
+            0% { opacity: 0.95; }
+            5% { opacity: 0.8; }
+            10% { opacity: 0.9; }
+            15% { opacity: 0.95; }
+            100% { opacity: 0.95; }
+        }
+        .crt-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            animation: flicker 4s infinite;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 1.2rem;
+            text-align: center;
+            border-bottom: 1px solid #0044cc;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+            opacity: 0.7;
+        }
+
+        /* Chat Log */
+        #log {
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 10px;
+            scrollbar-width: thin;
+            scrollbar-color: #0044cc #000;
+        }
+        
+        .msg { margin-bottom: 20px; font-size: 1.1rem; line-height: 1.5; }
+        .msg.player { color: #ffffff; text-align: right; opacity: 0.8; }
+        .msg.house { color: #00f3ff; text-align: left; text-shadow: 0 0 8px #00f3ff; }
+
+        /* Input Controls */
+        .controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            margin-top: 20px;
+            padding-bottom: 20px;
+        }
+
+        input {
+            flex: 1;
+            background: rgba(0, 20, 40, 0.5);
+            border: 1px solid #0044cc;
+            color: #fff;
+            padding: 15px;
+            font-family: inherit;
+            font-size: 1rem;
+            border-radius: 4px;
+            outline: none;
+        }
+        input:focus { border-color: #00f3ff; box-shadow: 0 0 10px #0044cc; }
+
+        /* Buttons */
+        button {
+            border: 1px solid #0044cc;
+            background: transparent;
+            color: #00f3ff;
+            cursor: pointer;
+            padding: 15px;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        button:hover { background: rgba(0, 243, 255, 0.1); box-shadow: 0 0 15px #00f3ff; }
+
+        /* Mic Active State */
+        .mic-active {
+            background: rgba(255, 0, 0, 0.2) !important;
+            border-color: #ff0000 !important;
+            color: #ff0000 !important;
+            animation: pulse-red 1.5s infinite;
+            box-shadow: 0 0 15px #ff0000;
+        }
+
+        @keyframes pulse-red {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="crt-container">
+    <h1>Paranormal Activities</h1>
+    
+    <div id="log">
+        <div class="msg house">I am... listening...</div>
+    </div>
+
+    <div class="controls">
+        <button id="btn-mic" onclick="toggleMic()"><i class="fas fa-microphone"></i></button>
+        
+        <input type="text" id="msg" placeholder="Speak or Type..." onkeypress="if(event.key==='Enter') send()">
+        
+        <button onclick="send()" style="border-radius: 4px; width: auto; padding: 0 30px;">SEND</button>
+    </div>
+</div>
+
+<audio id="audio-player" style="display:none;"></audio>
+
+<script>
+    let lastHistoryLen = 0;
+    const audioPlayer = document.getElementById('audio-player');
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition = null;
+
+    if (SpeechRecognition) {
+        recognition = new SpeechRecognition();
+        recognition.continuous = false;
+        recognition.lang = 'en-US';
+        recognition.onstart = () => {
+            document.getElementById('btn-mic').classList.add('mic-active');
+            document.getElementById('msg').placeholder = "Listening...";
+        };
+        recognition.onend = () => {
+            document.getElementById('btn-mic').classList.remove('mic-active');
+            document.getElementById('msg').placeholder = "Speak or Type...";
+        };
+        recognition.onresult = (event) => {
+            document.getElementById('msg').value = event.results[0][0].transcript;
+        };
+    } else {
+        document.getElementById('btn-mic').style.display = 'none';
+    }
+
+    function toggleMic() {
+        if (!recognition) return;
+        const btn = document.getElementById('btn-mic');
+        if (btn.classList.contains('mic-active')) recognition.stop();
+        else recognition.start();
+    }
+
+    function send() {
+        const txt = document.getElementById('msg').value;
+        if (!txt) return;
+        fetch('/api/player_input', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({text: txt})
+        });
+        document.getElementById('msg').value = '';
+    }
+
+    function playAudio(text) {
+        fetch('/api/generate_audio', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({text: text})
+        })
+        .then(r => r.blob())
+        .then(blob => {
+            audioPlayer.src = URL.createObjectURL(blob);
+            audioPlayer.playbackRate = 0.9; // Slight slow-down for creepy effect
+            audioPlayer.play();
+        });
+    }
+
+    function checkUpdates() {
+        fetch('/api/get_state').then(r => r.json()).then(data => {
+            const log = document.getElementById('log');
+            if (data.state.history.length > lastHistoryLen) {
+                log.innerHTML = data.state.history.map(m => 
+                    `<div class="msg ${m.role === 'player' ? 'player' : 'house'}">${m.text}</div>`
+                ).join('');
+                log.scrollTop = log.scrollHeight;
+
+                const lastMsg = data.state.history[data.state.history.length - 1];
+                if (lastMsg.role === 'ai') playAudio(lastMsg.text);
+                
+                lastHistoryLen = data.state.history.length;
+            }
+        });
+    }
+    setInterval(checkUpdates, 1000);
+</script>
+</body>
+</html>
