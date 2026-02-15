@@ -9,9 +9,9 @@ app = Flask(__name__)
 # --- CONFIGURATION (UPDATE THESE!) ---
 # --- CONFIGURATION ---
 # We use .get() so it pulls from the Cloud Settings instead of the file
-os.environ["GOOGLE_API_KEY"] = os.environ.get("AIzaSyDKGXZOsaMZQbaYqJKfihskjROKWHJHbcE")
-ELEVENLABS_API_KEY = os.environ.get("51bca144580a06995951c3a74f3ba4dbcd03ea0bd88a930ab7f8b69cf173fd12")
-VOICE_ID = os.environ.get("e1wvtSLqBPcdXkGNu4px")
+os.environ["GOOGLE_API_KEY"] = os.environ.get("GOOGLE_API_KEY")
+ELEVENLABS_API_KEY = os.environ.get("ELEVENLABS_API_KEY")
+VOICE_ID = os.environ.get("VOICE_ID")
 
 if not os.environ.get("GOOGLE_API_KEY"):
     print("CRITICAL ERROR: API Keys not found. Make sure to set them in Render Environment Variables.")
